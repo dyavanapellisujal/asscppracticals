@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection Demo - Login</title>
+</head>
+<body>
+    <div>
+        <div>
+            <h1>Login Demo</h1>
+            <p>SQL Injection Vulnerability Demonstration</p>
+        </div>
+
+        <form id="loginForm">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div id="result" style="display: none;"></div>
+
+        <div>
+            <h3>Demo Information</h3>
+            <p><strong>Valid Credentials:</strong></p>
+            <p>• admin / admin123</p>
+            <p>• user1 / password1</p>
+            <p>• john / secret123</p>
+            
+            <p><strong>SQL Injection Examples (Vulnerable App):</strong></p>
+            <p>• Username: <code>admin' --</code></p>
+            <p>• Username: <code>' OR '1'='1' --</code></p>
+            <p>• Username: <code>' UNION SELECT 1,2,3,4,5 --</code></p>
+
+            <div>
+                <p><strong>Test Endpoints:</strong></p>
+                <p>• <a href="/users" target="_blank">/users</a> - View all users</p>
+                <p>• <a href="/users?id=1" target="_blank">/users?id=1</a> - View specific user</p>
+                <p>• Try: <a href="/users?id=1 OR 1=1" target="_blank">/users?id=1 OR 1=1</a> (vulnerable only)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                resultDiv.style.display = 'block';
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <strong>Success!</strong> ${data.message}<br>
+                        <strong>User:</strong> ${data.user.username} (${data.user.role})<br>
+                        <strong>Email:</strong> ${data.user.email}
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<strong>Error:</strong> ${data.message}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<strong>Error:</strong> ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>

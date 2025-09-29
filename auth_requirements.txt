@@ -1,0 +1,11 @@
+# Requirements for OAuth 2.0 Flask App
+Flask==2.3.3
+Authlib==1.2.1
+requests==2.31.0
+
+# Requirements for JWT Flask App  
+PyJWT==2.8.0
+Werkzeug==2.3.7
+
+# Common dependencies
+python-dotenv==1.0.0

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Protection Information</title>
+</head>
+<body>
+    <h1>CSRF Protection Information</h1>
+    <p><a href="/">← Back to Main Page</a></p>
+    
+    <h2>How This Application Prevents CSRF Attacks</h2>
+    
+    <h3>1. CSRF Tokens</h3>
+    <p>Every form includes a unique, unpredictable token that must be validated on the server.</p>
+    <ul>
+        <li>Tokens are generated using cryptographically secure random functions</li>
+        <li>Tokens are tied to the user's session</li>
+        <li>Tokens must be present and valid for form submission to succeed</li>
+        <li>Attackers cannot guess or obtain these tokens from external sites</li>
+    </ul>
+    
+    <h3>2. Flask-WTF Integration</h3>
+    <p>This application uses Flask-WTF which provides built-in CSRF protection:</p>
+    <ul>
+        <li>Automatic token generation and validation</li>
+        <li>Form validation with CSRF checks</li>
+        <li>Easy integration with Flask applications</li>
+        <li>Configurable token expiration</li>
+    </ul>
+    
+    <h3>3. Rate Limiting</h3>
+    <p>Additional protection through rate limiting:</p>
+    <ul>
+        <li>Limits number of requests per time window</li>
+        <li>Prevents brute force attacks</li>
+        <li>Reduces impact of automated attacks</li>
+        <li>Per-user and per-action limits</li>
+    </ul>
+    
+    <h3>4. Session Security</h3>
+    <p>Enhanced session management:</p>
+    <ul>
+        <li>Session regeneration on login</li>
+        <li>Secure session configuration</li>
+        <li>Session timeout handling</li>
+        <li>Proper session cleanup on logout</li>
+    </ul>
+    
+    <h3>5. Input Validation</h3>
+    <p>Comprehensive input validation:</p>
+    <ul>
+        <li>Server-side validation for all inputs</li>
+        <li>Type checking and range validation</li>
+        <li>Length limits and format validation</li>
+        <li>Sanitization of user inputs</li>
+    </ul>
+    
+    <h2>CSRF Token Implementation Details</h2>
+    
+    <h3>Token Generation</h3>
+    <pre>
+def generate_csrf_token():
+    if 'csrf_token' not in session:
+        session['csrf_token'] = secrets.token_hex(32)
+    return session['csrf_token']
+    </pre>
+    
+    <h3>Token Validation</h3>
+    <pre>
+def validate_csrf_token(token):
+    return token and session.get('csrf_token') == token
+    </pre>
+    
+    <h3>Form Integration</h3>
+    <pre>
+# In templates:
+{{ form.hidden_tag() }}  # Includes CSRF token
+    
+# In Flask-WTF forms:
+if not form.validate_on_submit():
+    # CSRF validation failed
+    </pre>
+    
+    <h2>Testing CSRF Protection</h2>
+    
+    <h3>Valid Request (Will Succeed)</h3>
+    <p>Forms submitted through the application interface include valid CSRF tokens.</p>
+    
+    <h3>Invalid Request (Will Fail)</h3>
+    <p>External forms or requests without valid CSRF tokens will be rejected:</p>
+    <ul>
+        <li>Forms from other websites</li>
+        <li>Direct POST requests without tokens</li>
+        <li>Requests with expired or invalid tokens</li>
+        <li>Requests with tampered tokens</li>
+    </ul>
+    
+    <h2>Best Practices Implemented</h2>
+    
+    <ol>
+        <li><strong>Always use CSRF tokens</strong> for state-changing operations</li>
+        <li><strong>Validate tokens server-side</strong> for every protected endpoint</li>
+        <li><strong>Use secure random token generation</strong> with sufficient entropy</li>
+        <li><strong>Tie tokens to user sessions</strong> to prevent token reuse</li>
+        <li><strong>Implement proper error handling</strong> for CSRF failures</li>
+        <li><strong>Use HTTPS</strong> to protect tokens in transit</li>
+        <li><strong>Set appropriate token expiration</strong> times</li>
+        <li><strong>Combine with other security measures</strong> like rate limiting</li>
+    </ol>
+    
+    <h2>Additional Security Headers</h2>
+    <p>For production applications, consider implementing:</p>
+    <ul>
+        <li><strong>SameSite cookies:</strong> Prevent cross-site cookie sending</li>
+        <li><strong>Content Security Policy:</strong> Restrict resource loading</li>
+        <li><strong>X-Frame-Options:</strong> Prevent clickjacking</li>
+        <li><strong>Strict-Transport-Security:</strong> Enforce HTTPS</li>
+    </ul>
+    
+    <p><a href="/">← Back to Main Page</a></p>
+</body>
+</html>

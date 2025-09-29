@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Demo - Secure Banking System</title>
+</head>
+<body>
+    <h1>Banking System - CSRF Protected</h1>
+    <h2>Welcome, {{ username }}!</h2>
+    <p><strong>Current Balance: ${{ "%.2f"|format(balance) }}</strong></p>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div>
+                    <strong>{{ category.upper() }}:</strong> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <h3>Transfer Money (SECURE - CSRF Protected!)</h3>
+    <form method="POST" action="/transfer">
+        {{ transfer_form.hidden_tag() }}
+        <div>
+            {{ transfer_form.recipient.label }}
+            {{ transfer_form.recipient() }}
+        </div>
+        <div>
+            {{ transfer_form.amount.label }}
+            {{ transfer_form.amount() }}
+        </div>
+        <div>
+            {{ transfer_form.submit() }}
+        </div>
+    </form>
+    
+    <h3>Change Password (SECURE - CSRF Protected!)</h3>
+    <form method="POST" action="/change_password">
+        {{ password_form.hidden_tag() }}
+        <div>
+            {{ password_form.current_password.label }}
+            {{ password_form.current_password() }}
+        </div>
+        <div>
+            {{ password_form.new_password.label }}
+            {{ password_form.new_password() }}
+        </div>
+        <div>
+            {{ password_form.submit() }}
+        </div>
+    </form>
+    
+    <h3>Transaction History</h3>
+    {% if transactions %}
+        <ul>
+            {% for transaction in transactions %}
+                <li>{{ transaction.from }} → {{ transaction.to }}: ${{ "%.2f"|format(transaction.amount) }}</li>
+            {% endfor %}
+        </ul>
+        <p><a href="/clear_transactions">Clear History</a></p>
+    {% else %}
+        <p>No transactions yet.</p>
+    {% endif %}
+    
+    <h3>Security Information</h3>
+    <ul>
+        <li>✅ All forms include CSRF tokens</li>
+        <li>✅ Rate limiting is active</li>
+        <li>✅ Session security enabled</li>
+        <li>✅ Input validation enforced</li>
+    </ul>
+    
+    <h3>Actions</h3>
+    <ul>
+        <li><a href="/security_info">Learn about CSRF Protection</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+    
+    <p><strong>Note:</strong> This application is protected against CSRF attacks!</p>
+</body>
+</html>

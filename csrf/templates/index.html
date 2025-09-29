@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Demo - Vulnerable Banking System</title>
+</head>
+<body>
+    <h1>Banking System - Vulnerable to CSRF</h1>
+    <h2>Welcome, {{ username }}!</h2>
+    <p><strong>Current Balance: ${{ "%.2f"|format(balance) }}</strong></p>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div>
+                    <strong>{{ category.upper() }}:</strong> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <h3>Transfer Money (VULNERABLE - No CSRF Protection!)</h3>
+    <form method="POST" action="/transfer">
+        <div>
+            <label for="recipient">Recipient:</label>
+            <input type="text" id="recipient" name="recipient" required>
+        </div>
+        <div>
+            <label for="amount">Amount:</label>
+            <input type="number" id="amount" name="amount" step="0.01" min="0.01" required>
+        </div>
+        <div>
+            <input type="submit" value="Transfer Money">
+        </div>
+    </form>
+    
+    <h3>Change Password (VULNERABLE - No CSRF Protection!)</h3>
+    <form method="POST" action="/change_password">
+        <div>
+            <label for="current_password">Current Password:</label>
+            <input type="password" id="current_password" name="current_password" required>
+        </div>
+        <div>
+            <label for="new_password">New Password:</label>
+            <input type="password" id="new_password" name="new_password" required>
+        </div>
+        <div>
+            <input type="submit" value="Change Password">
+        </div>
+    </form>
+    
+    <h3>Transaction History</h3>
+    {% if transactions %}
+        <ul>
+            {% for transaction in transactions %}
+                <li>{{ transaction.from }} → {{ transaction.to }}: ${{ "%.2f"|format(transaction.amount) }}</li>
+            {% endfor %}
+        </ul>
+        <p><a href="/clear_transactions">Clear History</a></p>
+    {% else %}
+        <p>No transactions yet.</p>
+    {% endif %}
+    
+    <h3>Actions</h3>
+    <ul>
+        <li><a href="/attack_demo">View CSRF Attack Examples</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+    
+    <p><strong>Warning:</strong> This application is vulnerable to CSRF attacks!</p>
+</body>
+</html>

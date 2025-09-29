@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Demonstration</title>
+</head>
+<body>
+    <h1>Cross-Site Scripting (XSS) Demonstration</h1>
+    <p>This application demonstrates XSS vulnerabilities and their prevention.</p>
+    
+    <h2>Available Pages:</h2>
+    <ul>
+        <li><a href="/search">Search Page</a> - Test reflected XSS</li>
+        <li><a href="/comment">Comment Page</a> - Test stored XSS</li>
+        <li><a href="/profile?user=TestUser">Profile Page</a> - Test reflected XSS via URL parameter</li>
+        <li><a href="/feedback">Feedback Page</a> - Test reflected XSS via form</li>
+    </ul>
+    
+    <h2>XSS Test Payloads:</h2>
+    <p><strong>Basic Alert:</strong></p>
+    <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code>
+    
+    <p><strong>Image with Error Handler:</strong></p>
+    <code>&lt;img src=x onerror=alert('XSS')&gt;</code>
+    
+    <p><strong>Cookie Stealing:</strong></p>
+    <code>&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code>
+    
+    <p><strong>Event Handler:</strong></p>
+    <code>&lt;div onmouseover=alert('XSS')&gt;Hover me&lt;/div&gt;</code>
+    
+    <p><strong>JavaScript URL:</strong></p>
+    <code>&lt;a href="javascript:alert('XSS')"&gt;Click me&lt;/a&gt;</code>
+    
+    <h2>Instructions:</h2>
+    <p>1. Try entering the above payloads in the search box, comment form, or URL parameters</p>
+    <p>2. Compare behavior between vulnerable app (port 5002) and secure app (port 5003)</p>
+    <p>3. The vulnerable app will execute the scripts, while the secure app will prevent them</p>
+    
+    <hr>
+    <p><a href="/clear">Clear all stored comments</a></p>
+</body>
+</html>

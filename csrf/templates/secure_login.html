@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Demo - Secure App Login</title>
+</head>
+<body>
+    <h1>Banking System - CSRF Protected</h1>
+    <h2>Login</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div>
+                    <strong>{{ category.upper() }}:</strong> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST" action="/login">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.username.label }}
+            {{ form.username() }}
+        </div>
+        <div>
+            {{ form.password.label }}
+            {{ form.password() }}
+        </div>
+        <div>
+            {{ form.submit() }}
+        </div>
+    </form>
+    
+    <h3>Test Credentials:</h3>
+    <ul>
+        <li>alice:password123 (Balance: $1000)</li>
+        <li>bob:password456 (Balance: $500)</li>
+        <li>charlie:password789 (Balance: $750)</li>
+    </ul>
+    
+    <h3>Security Features:</h3>
+    <ul>
+        <li>✅ CSRF Token Protection</li>
+        <li>✅ Rate Limiting</li>
+        <li>✅ Session Security</li>
+        <li>✅ Form Validation</li>
+    </ul>
+    
+    <p><a href="/security_info">Learn about CSRF Protection</a></p>
+    
+    <p><strong>Note:</strong> This application is protected against CSRF attacks!</p>
+</body>
+</html>

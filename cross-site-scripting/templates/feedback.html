@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - XSS Demo</title>
+</head>
+<body>
+    <h1>Feedback Page</h1>
+    <p><a href="/">← Back to Home</a></p>
+    
+    {% if error_message %}
+    <div style="color: red; border: 1px solid red; padding: 10px; margin: 10px 0;">
+        <strong>Error:</strong> {{ error_message }}
+    </div>
+    {% endif %}
+    
+    {% if feedback_message %}
+    <div style="color: green; border: 1px solid green; padding: 10px; margin: 10px 0;">
+        {{ feedback_message|safe }}
+    </div>
+    {% endif %}
+    
+    <h2>Send Feedback:</h2>
+    <form method="POST" action="/feedback">
+        <div>
+            <label for="feedback">Your Feedback:</label>
+            <textarea id="feedback" name="feedback" rows="6" cols="60" placeholder="Enter your feedback here..." required></textarea>
+        </div>
+        <br>
+        <button type="submit">Submit Feedback</button>
+    </form>
+    
+    <hr>
+    
+    <h3>Test XSS Payloads:</h3>
+    <p>Try these in the feedback form:</p>
+    <ul>
+        <li><code>&lt;script&gt;alert('Feedback XSS')&lt;/script&gt;</code></li>
+        <li><code>&lt;img src=x onerror=alert('Feedback XSS')&gt;</code></li>
+        <li><code>&lt;svg onload=alert('Feedback XSS')&gt;</code></li>
+        <li><code>&lt;iframe src="javascript:alert('XSS')"&gt;&lt;/iframe&gt;</code></li>
+        <li><code>&lt;div onmouseover=alert('XSS')&gt;Hover over this text&lt;/div&gt;</code></li>
+    </ul>
+    
+    <p><strong>Note:</strong> The feedback is reflected back to you immediately after submission, making this a reflected XSS vulnerability in the vulnerable version.</p>
+</body>
+</html>

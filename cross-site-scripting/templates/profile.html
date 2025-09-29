@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - XSS Demo</title>
+</head>
+<body>
+    <h1>Profile Page</h1>
+    <p><a href="/">← Back to Home</a></p>
+    
+    <div>
+        {{ profile_html|safe }}
+    </div>
+    
+    <hr>
+    
+    <h3>Test XSS via URL Parameter:</h3>
+    <p>Try these URLs:</p>
+    <ul>
+        <li><a href="/profile?user=<script>alert('XSS')</script>">XSS via script tag</a></li>
+        <li><a href="/profile?user=<img src=x onerror=alert('XSS')>">XSS via img tag</a></li>
+        <li><a href="/profile?user=<svg onload=alert('XSS')>">XSS via svg tag</a></li>
+        <li><a href="/profile?user=<div onmouseover=alert('XSS')>Hover me</div>">XSS via event handler</a></li>
+    </ul>
+    
+    <h3>Manual Testing:</h3>
+    <p>Or modify the URL manually:</p>
+    <p>Current URL: <code>/profile?user={{ username }}</code></p>
+    <p>Try changing the 'user' parameter to include XSS payloads</p>
+</body>
+</html>

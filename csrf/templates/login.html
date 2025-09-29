@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Demo - Vulnerable App Login</title>
+</head>
+<body>
+    <h1>Banking System - Vulnerable to CSRF</h1>
+    <h2>Login</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div>
+                    <strong>{{ category.upper() }}:</strong> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST" action="/login">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div>
+            <input type="submit" value="Login">
+        </div>
+    </form>
+    
+    <h3>Test Credentials:</h3>
+    <ul>
+        <li>alice:password123 (Balance: $1000)</li>
+        <li>bob:password456 (Balance: $500)</li>
+        <li>charlie:password789 (Balance: $750)</li>
+    </ul>
+    
+    <h3>CSRF Attack Demo:</h3>
+    <p><a href="/attack_demo">View CSRF Attack Examples</a></p>
+    
+    <p><strong>Warning:</strong> This application is vulnerable to CSRF attacks!</p>
+</body>
+</html>

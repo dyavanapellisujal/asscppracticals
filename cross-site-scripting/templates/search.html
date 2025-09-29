@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - XSS Demo</title>
+</head>
+<body>
+    <h1>Search Page</h1>
+    <p><a href="/">← Back to Home</a></p>
+    
+    <form method="GET" action="/search">
+        <label for="q">Search:</label>
+        <input type="text" id="q" name="q" value="{{ query }}" placeholder="Enter search term...">
+        <button type="submit">Search</button>
+    </form>
+    
+    <hr>
+    
+    <div>
+        {{ result_html|safe }}
+    </div>
+    
+    <hr>
+    
+    <h3>Test XSS Payloads:</h3>
+    <p>Try these in the search box:</p>
+    <ul>
+        <li><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></li>
+        <li><code>&lt;img src=x onerror=alert('XSS')&gt;</code></li>
+        <li><code>&lt;svg onload=alert('XSS')&gt;</code></li>
+        <li><code>&lt;div onmouseover=alert('XSS')&gt;Hover me&lt;/div&gt;</code></li>
+    </ul>
+</body>
+</html>
